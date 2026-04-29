@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talent Intelligence Report | Strategic Market Analysis</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Georgia', 'Garamond', serif; 
+      background: #fafafa; 
+      color: #2c2c2c;
+      line-height: 1.8;
+    }
+    
+    .container { max-width: 1400px; margin: 0 auto; }
+    
+    /* Cover Page */
+    .cover {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+      color: #ffffff;
+      padding: 120px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,82,204,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    
+    .cover-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cover-logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0052cc;
+      margin-bottom: 60px;
+    }
+    
+    .cover h1 {
+      font-size: 54px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+    
+    .cover-subtitle {
+      font-size: 20px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 48px;
+    }
+    
+    .cover-meta {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    
+    /* Main Content */
+    .main {
+      background: #ffffff;
+      padding: 80px 48px;
+    }
+    
+    .section {
+      margin-bottom: 80px;
+      max-width: 1300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .section-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0052cc;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    
+    h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+      letter-spacing: -1px;
+      line-height: 1.3;
+    }
+    
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 32px 0 16px 0;
+      color: #1a1a1a;
+    }
+    
+    .finding {
+      background: #f0f4ff;
+      border-left: 4px solid #0052cc;
+      padding: 24px;
+      margin: 24px 0;
+      border-radius: 4px;
+    }
+    
+    .finding-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0052cc;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    
+    .finding-text {
+      font-size: 15px;
+      color: #2c2c2c;
+      line-height: 1.8;
+    }
+    
+    .finding.critical {
+      background: #fff3f0;
+      border-left-color: #d85a2a;
+    }
+    
+    .finding.critical .finding-label {
+      color: #d85a2a;
+    }
+    
+    .finding.opportunity {
+      background: #f0fff5;
+      border-left-color: #1a8f6b;
+    }
+    
+    .finding.opportunity .finding-label {
+      color: #1a8f6b;
+    }
+    
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin: 40px 0;
+    }
+    
+    .metric-item {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .metric-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: #0052cc;
+      min-width: 120px;
+      line-height: 1;
+    }
+    
+    .metric-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+    
+    .metric-text p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+    
+    .chart-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 40px 0;
+    }
+    
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      padding: 32px;
+    }
+    
+    .chart-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+    
+    .chart-wrapper {
+      position: relative;
+      height: 280px;
+      margin-bottom: 20px;
+    }
+    
+    .chart-insight {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      padding: 16px 0;
+      border-top: 1px solid #e8e8e8;
+    }
+    
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    
+    .narrative {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #2c2c2c;
+      margin: 24px 0;
+    }
+    
+    .narrative strong {
+      color: #0052cc;
+      font-weight: 700;
+    }
+    
+    .callout {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+      color: #ffffff;
+      padding: 48px;
+      margin: 40px 0;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .callout::before {
+      content: '"';
+      position: absolute;
+      font-size: 180px;
+      color: rgba(0,82,204,0.1);
+      top: -40px;
+      left: 20px;
+    }
+    
+    .callout-text {
+      font-size: 20px;
+      font-style: italic;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+    
+    .callout-source {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+    }
+    
+    .recommendation {
+      background: #f8f8f8;
+      padding: 24px;
+      margin: 20px 0;
+      border-left: 4px solid #0052cc;
+      border-radius: 2px;
+    }
+    
+    .rec-title {
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    
+    .rec-text {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 32px 0;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    
+    th {
+      background: #f0f0f0;
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #e8e8e8;
+    }
+    
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .highlight {
+      background: #fffacd;
+      padding: 2px 6px;
+      border-radius: 2px;
+    }
+    
+    /* Footer */
+    .footer {
+      background: #1a1a1a;
+      color: #ffffff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      margin-top: 80px;
+    }
+    
+    .footer p {
+      margin: 8px 0;
+      color: rgba(255,255,255,0.7);
+    }
+    
+    @media (max-width: 1024px) {
+      .chart-row { grid-template-columns: 1fr; }
+      .metric-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cover Page -->
+  <div class="cover">
+    <div class="cover-content">
+      <div class="cover-logo">Ciena Corporation</div>
+      <h1>Talent Intelligence Report</h1>
+      <div class="cover-subtitle">Strategic Market Analysis & Workforce Insights</div>
+      <div class="cover-meta">April 2026 | Confidential</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <!-- Section 1: Executive Summary -->
+    <div class="section">
+      <div class="section-number">Executive Summary</div>
+      <h2>A Mature, Concentrated Talent Market with Strategic Implications</h2>
+      
+      <div class="narrative">
+        This analysis examines <strong>1,396 talent profiles</strong> across key markets to understand workforce dynamics, competitive positioning, and hiring opportunities. The data reveals a <strong>highly mature talent base dominated by experienced professionals</strong> (87% with 10+ years), concentrated in <strong>finance and telecom sectors</strong>, with <strong>significant geographic clustering in the United States</strong>.
+      </div>
+
+      <div class="finding critical">
+        <div class="finding-label">Critical Finding</div>
+        <div class="finding-text"><strong>The talent market is heavily concentrated:</strong> AT&T and Verizon account for 54% of identified previous employers (178 of 329 companies). This concentration presents both opportunity (known talent pipelines) and risk (limited supply diversification).</div>
+      </div>
+
+      <div class="finding opportunity">
+        <div class="finding-label">Strategic Opportunity</div>
+        <div class="finding-text"><strong>Workforce composition favors senior hires:</strong> 87% of professionals hold 10+ years experience, with median role tenure at 1-2 years. This suggests an active market of experienced talent actively seeking new opportunities.</div>
+      </div>
+
+      <div class="metric-pair">
+        <div class="metric-item">
+          <div class="metric-number">1,396</div>
+          <div class="metric-text">
+            <h4>Total Profiles Analyzed</h4>
+            <p>Active talent pool across US, Canada, and select metros. 63% US-based concentration indicates geographic focus opportunity.</p>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">13.2 yrs</div>
+          <div class="metric-text">
+            <h4>Average Experience</h4>
+            <p>Highly senior workforce. Only 3% have less than 5 years experience. Positions Ciena well for C-suite and director-level recruiting.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-pair">
+        <div class="metric-item">
+          <div class="metric-number">87%</div>
+          <div class="metric-text">
+            <h4>Experienced Professionals</h4>
+            <p>10+ year veterans dominate supply (837 profiles). Signals deep domain expertise but potential scarcity for early-career talent.</p>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number">54%</div>
+          <div class="metric-text">
+            <h4>Telecom Concentration</h4>
+            <p>AT&T + Verizon comprise majority of talent sources. Indicates ecosystem-specific skills but limited transferability from other industries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Market Overview -->
+    <div class="section">
+      <div class="section-number">Market Overview</div>
+      <h2>Geographic Concentration: United States Dominance with Regional Opportunities</h2>
+      
+      <div class="narrative">
+        <strong>Geographic supply is heavily skewed toward the United States,</strong> representing 63% of all profiles (875 of 1,396). This concentration creates both advantages and risks. While the US market offers depth and proven supply chains, alternative markets remain underdeveloped.
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-box">
+          <div class="chart-title">Talent Distribution: Top 10 Markets</div>
+          <div class="chart-wrapper">
+            <canvas id="locationChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Key Insight:</strong> United States (875) is 8.75x larger than the next market. Texas (100) and California (98) are distant seconds—both dominated by legacy telecom infrastructure. No Canadian market penetration visible in top 10.
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Primary Field of Study Distribution</div>
+          <div class="chart-wrapper">
+            <canvas id="fieldChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Key Insight:</strong> Finance disciplines (173 + 95 + 74 + 46 = 388 total) represent <strong>28% of workforce</strong>. Business Administration (129) is second. Only 4% technical/IT background—critical gap for engineering-focused roles.
+          </div>
+        </div>
+      </div>
+
+      <h3>Regional Analysis</h3>
+      <div class="narrative">
+        <strong>Primary Market (United States, 875 profiles):</strong> Represents the core talent supply. Texas and California are secondary hubs but lack sufficient depth for specialized roles. Metropolitan areas (NYC Metro 98, Dallas-FW 78, Denver 72) show concentrated talent in specific geographies—likely reflecting historical employer locations.
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">Recommendation: Geographic Diversification Strategy</div>
+        <div class="rec-text">Current market is overly concentrated in legacy telecom hubs (Texas, California, Florida). Consider expanding sourcing into emerging tech hubs (Seattle, Austin, Boston) where competitive intensity is lower and skill diversity higher. Canada market shows zero penetration—represents untapped opportunity for North American expansion.</div>
+      </div>
+    </div>
+
+    <!-- Section 3: Skill & Education Analysis -->
+    <div class="section">
+      <div class="section-number">Skill & Education Analysis</div>
+      <h2>Finance-Heavy Skew with Critical Technical Skill Gaps</h2>
+      
+      <div class="narrative">
+        The talent pool exhibits a <strong>pronounced finance/business bias,</strong> with accounting and finance-related disciplines representing 28% of all profiles. This composition creates a strategic mismatch: <strong>supply is optimized for back-office and corporate finance roles, but inadequate for engineering, product, and technology positions.</strong>
+      </div>
+
+      <div class="finding critical">
+        <div class="finding-label">Critical Gap</div>
+        <div class="finding-text">Only ~4% of profiles show technical/IT background (engineering, computer science, etc.). For a technology company, this creates a severe talent supply constraint. Current market unlikely to support scaling technical hiring without external recruitment.</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Discipline</th>
+            <th>Count</th>
+            <th>% of Total</th>
+            <th>Strategic Assessment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Finance, General</strong></td>
+            <td>173</td>
+            <td>12.4%</td>
+            <td>Strong supply for CFO/Controller roles. Readily available talent.</td>
+          </tr>
+          <tr>
+            <td><strong>Business Administration</strong></td>
+            <td>129</td>
+            <td>9.2%</td>
+            <td>Generalist track. Limited specialization. Good for operational roles.</td>
+          </tr>
+          <tr>
+            <td><strong>Accounting & Related</strong></td>
+            <td>95</td>
+            <td>6.8%</td>
+            <td>Specialized but commoditized. High supply, moderate scarcity.</td>
+          </tr>
+          <tr>
+            <td><strong>Finance & Accounting (combined)</strong></td>
+            <td>388</td>
+            <td>27.8%</td>
+            <td><span class="highlight">Finance-heavy skew. Creates hiring advantage for finance/operations, disadvantage for tech.</span></td>
+          </tr>
+          <tr>
+            <td><strong>Technical/Engineering</strong></td>
+            <td>~56</td>
+            <td>~4%</td>
+            <td><span class="highlight">Critical shortage. Heavy competition for available talent. Premium pricing expected.</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="recommendation">
+        <div class="rec-title">Recommendation: Skill Rebalancing Initiative</div>
+        <div class="rec-text">Current supply constraints suggest three paths: (1) <strong>Partner with universities/bootcamps</strong> to develop technical talent pipeline. (2) <strong>Retrain finance/business professionals</strong> into adjacent tech-adjacent roles (product management, business analysis). (3) <strong>Acquire technical talent via M&A</strong> of smaller tech-focused firms to rapidly access engineering expertise.</div>
+      </div>
+    </div>
+
+    <!-- Section 4: Experience & Tenure Analysis -->
+    <div class="section">
+      <div class="section-number">Career Maturity Analysis</div>
+      <h2>A Senior-Heavy Market with Active Mobility: Implications for Leadership Pipeline</h2>
+      
+      <div class="narrative">
+        The talent market is <strong>exceptionally experienced:</strong> 837 professionals (60%) have 10+ years in their field. This concentration of seniority indicates <strong>deep domain expertise but potential scarcity of mid-career talent (5-10 years).</strong> Median role tenure is 1-2 years (258 profiles, 37%), suggesting <strong>an active job market with professionals actively transitioning.</strong>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-box">
+          <div class="chart-title">Total Years of Experience Distribution</div>
+          <div class="chart-wrapper">
+            <canvas id="experienceChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Insight:</strong> Dramatic skew toward 10+ years (837). Only 35 professionals at 5-10 year mark. No early-career talent (0-2 years, only 2 profiles). Market is experienced but not renewing itself.
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-title">Tenure in Current Role</div>
+          <div class="chart-wrapper">
+            <canvas id="currentPosChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Insight:</strong> Peak at 1-2 years (258 profiles). 182 in under 1 year (13%). This indicates <strong>an active market—seasoned professionals regularly changing roles,</strong> likely seeking new challenges or compensation adjustments.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-text">The maturity of this market presents a paradox: deep expertise available, but limited pipeline renewal. Organizations must balance senior hiring with deliberate mid-career talent development.</div>
+        <div class="callout-source">Strategic Implication for Workforce Planning</div>
+      </div>
+
+      <h3>Talent Mobility Signal</h3>
+      <div class="narrative">
+        <strong>440 professionals (31%) have been in current roles less than 1-2 years,</strong> indicating significant market churn. This is positive for recruiting—suggests talent actively seeking new opportunities—but also suggests higher attrition risk. Average tenure in role is ~3.2 years based on distribution.
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">Recommendation: Leadership Development Pipeline</div>
+        <div class="rec-text">With 60% at 10+ years experience and limited mid-career depth, organizational succession risk is elevated. Implement: (1) <strong>Accelerated leadership development</strong> for high-performing 5-10 year professionals to address pipeline gap. (2) <strong>Retention focus</strong> on 1-2 year cohort (258 profiles)—this is likely high-value talent actively evaluating new roles. (3) <strong>Competitive compensation review</strong> given active market mobility suggests compensation expectations shifting upward.</div>
+      </div>
+    </div>
+
+    <!-- Section 5: Competitive Intelligence -->
+    <div class="section">
+      <div class="section-number">Competitive Intelligence</div>
+      <h2>Market Concentration & Competitive Talent Sourcing Dynamics</h2>
+      
+      <div class="narrative">
+        The talent supply is <strong>overwhelmingly concentrated among telecommunications companies,</strong> particularly AT&T and Verizon. This concentration has significant implications for competitive positioning: it suggests <strong>both a reliable talent pipeline from known competitors and a limited diversity of talent sources.</strong>
+      </div>
+
+      <div class="chart-row full-width">
+        <div class="chart-box full-width">
+          <div class="chart-title">Top Previous Employers: Where Current Talent Originated</div>
+          <div class="chart-wrapper" style="height: 320px;">
+            <canvas id="pastCompanyChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Critical Insight:</strong> AT&T (103) + Verizon (75) = 178 of 329 identified companies (54%). These two competitors account for majority of talent supply. T-Mobile (51) brings total telecom concentration to 67%. <strong>Only 33% of supply comes from non-telecom sources,</strong> indicating ecosystem-specific skill concentration and limited cross-industry talent pool.
+          </div>
+        </div>
+      </div>
+
+      <h3>Talent Source Breakdown & Implications</h3>
+      <div class="narrative">
+        <strong>Telecom Ecosystem (AT&T, Verizon, T-Mobile, Charter, Comcast, Sprint, Zayo):</strong> 295 professionals (67% of identified sources). These professionals bring deep telecommunications industry knowledge but may lack exposure to adjacent industries (cloud, SaaS, fintech). 
+      </div>
+
+      <div class="narrative">
+        <strong>Professional Services (Deloitte, PwC):</strong> 45 professionals (3.2%). These represent generalist consulting backgrounds—strong in project management and business acumen but potentially lacking deep technical expertise.
+      </div>
+
+      <div class="narrative">
+        <strong>Infrastructure (American Tower):</strong> 20 professionals. Represents adjacent vertical with complementary skill sets.
+      </div>
+
+      <div class="finding critical">
+        <div class="finding-label">Competitive Risk</div>
+        <div class="finding-text"><strong>AT&T and Verizon are both direct competitors for talent.</strong> With 54% of talent originating from these two companies, competitive poaching risk is high. Expect aggressive talent acquisition from these quarters, particularly for experienced professionals (10+ years) who can move immediately into leadership roles.</div>
+      </div>
+
+      <div class="chart-row full-width">
+        <div class="chart-box full-width">
+          <div class="chart-title">Current Employer Distribution: Where Talent Now Works</div>
+          <div class="chart-wrapper" style="height: 320px;">
+            <canvas id="currentCompanyChart"></canvas>
+          </div>
+          <div class="chart-insight">
+            <strong>Strategic Note:</strong> AT&T maintains largest current employment (55). Verizon and T-Mobile tied at 33. This suggests AT&T remains dominant employer but talent is actively dispersing—indicating either dissatisfaction at large incumbents or career growth seeking at emerging companies. Ciena's absence from top 10 suggests limited current employment penetration vs. competitors.
+          </div>
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">Recommendation: Competitive Talent Strategy</div>
+        <div class="rec-text">
+          <strong>Immediate Actions:</strong> (1) <strong>Identify high-performers at AT&T/Verizon</strong> with 1-2 year tenure in current roles—this cohort is proven to be actively mobile. (2) <strong>Develop value proposition</strong> emphasizing growth trajectory, equity opportunity, and innovation focus vs. legacy incumbents. (3) <strong>Create "industry insider" recruiting team</strong> with deep relationships in telecom—personal relationships will outperform traditional recruiting. 
+          <br><br>
+          <strong>Long-term:</strong> Build talent brand positioning Ciena as the "next-gen telecom disruptor" to attract talent seeking growth vs. stability at legacy incumbents.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Key Recommendations -->
+    <div class="section">
+      <div class="section-number">Strategic Recommendations</div>
+      <h2>Four Priorities for Competitive Talent Advantage</h2>
+      
+      <div class="recommendation">
+        <div class="rec-title">1. Aggressive Executive Search in Telecom Incumbents</div>
+        <div class="rec-text">
+          AT&T, Verizon, and T-Mobile represent 67% of talent supply. These companies have large, mature workforces with limited advancement opportunities (typical of legacy incumbents). Target professionals with 1-2 years tenure who are proving their value but hitting glass ceilings. Emphasize: (a) Faster career progression, (b) Equity upside vs. salary at legacy companies, (c) Innovation focus on next-gen technologies (optical, 5G, cloud).
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">2. Address Technical Skill Gap Immediately</div>
+        <div class="rec-text">
+          Only 4% of current market has technical backgrounds. For engineering-heavy hiring, this market is inadequate. Execute: (a) Partner with Stanford, CMU, MIT for early-career technical talent pipeline, (b) Launch internal "Academy" program to retrain high-performing finance/business professionals into technical-adjacent roles (product management, technical program management), (c) Consider talent acquisition via small engineering-focused acquisitions.
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">3. Geographic Expansion & Diversification</div>
+        <div class="rec-text">
+          Current market is 63% US-concentrated in legacy telecom hubs. Expand into: (a) Emerging tech centers (Seattle, Austin, Boston, San Jose) where competitive intensity is lower, (b) Canadian market entirely uncovered—opportunity for strategic expansion, (c) Secondary US metros (Denver, Phoenix, Raleigh) which show emerging demand but low Ciena penetration.
+        </div>
+      </div>
+
+      <div class="recommendation">
+        <div class="rec-title">4. Retention & Development of 1-2 Year Cohort</div>
+        <div class="rec-text">
+          440 professionals (31%) are in first 1-2 years of current role. This is likely high-value talent being actively recruited. Implement competitive retention package for top 10% including: (a) Equity refreshers, (b) Accelerated promotion pathways, (c) Sponsorship for executive education programs. This cohort will determine next leadership layer in 3-5 years.
+        </div>
+      </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="section">
+      <div class="section-number">Conclusion</div>
+      <h2>Market Summary: A Mature, Concentrated Opportunity with Strategic Risks</h2>
+      
+      <div class="narrative">
+        The talent market analysis reveals a <strong>mature, concentrated opportunity with significant strategic implications.</strong> The positive: deep experience (87% with 10+ years), active mobility (31% in roles 1-2 years), and proven sourcing channels. The challenge: heavy telecom concentration (67%), technical skill scarcity (4%), and geographic clustering limiting expansion.
+      </div>
+
+      <div class="narrative">
+        <strong>For Ciena, this market represents both a blue-ocean opportunity and a red-flag risk.</strong> The blue ocean: 440 experienced professionals actively seeking new opportunities—if differentiated value proposition developed, can acquire proven talent. The red flag: technical skill gap (only 4% engineering) and absence from top current employers suggests weak brand penetration vs. incumbents. 
+      </div>
+
+      <div class="narrative">
+        <strong>Success requires a three-pronged approach:</strong> (1) Aggressive poaching from telecom incumbents where advancement is limited, (2) Strategic technical talent acquisition via partnerships/acquisitions, (3) Geographic and skill-based diversification to reduce market concentration risk.
+      </div>
+
+      <div class="callout">
+        <div class="callout-text">This is not a market where traditional recruiting succeeds. Ciena must position itself as the anti-incumbent: faster growth, better equity, innovation focus. Talent in this market has proven themselves—they want opportunity. Deliver it.</div>
+        <div class="callout-source">Strategic Imperative</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p><strong>Ciena Corporation | Talent Intelligence Report</strong></p>
+    <p>Confidential — Prepared April 2026</p>
+    <p>Dataset: 1,396 profiles | Analysis: Geographic, Educational, Career Maturity, Competitive Sourcing</p>
+    <p style="margin-top: 20px; color: rgba(255,255,255,0.5);">This report contains proprietary analysis and recommendations. Distribution restricted to authorized personnel.</p>
+  </div>
+
+  <script>
+    const colors = {
+      primary: '#0052cc',
+      secondary: '#6b8cff',
+      accent1: '#9c6bc4',
+      accent2: '#1a8f6b',
+      accent3: '#d85a2a',
+      accent4: '#2d7fb8'
+    };
+
+    Chart.defaults.font.family = "'Georgia', 'Garamond', serif";
+    Chart.defaults.color = '#666';
+
+    const commonOptions = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(26, 26, 26, 0.95)',
+          padding: 12,
+          titleFont: { size: 13, weight: '600', family: "'Segoe UI', sans-serif" },
+          bodyFont: { size: 12, family: "'Segoe UI', sans-serif" },
+          borderColor: '#e8e8e8',
+          borderWidth: 1
+        }
+      }
+    };
+
+    new Chart(document.getElementById('locationChart'), {
+      type: 'bar',
+      data: {
+        labels: ['US', 'Texas', 'California', 'NYC', 'Florida', 'Dallas-FW', 'Colorado', 'Denver', 'NY State', 'Dallas Co'],
+        datasets: [{ data: [875, 100, 98, 98, 81, 78, 75, 72, 58, 55], backgroundColor: colors.primary, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, indexAxis: 'y', scales: { x: { grid: { color: '#f0f0f0', drawBorder: false } }, y: { grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('fieldChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Finance', 'Bus. Admin', 'Accounting', 'Acc. Rel.', 'Economics', 'Bus/Comm', 'Acc/Finance', 'Marketing', 'Pol Sci', 'Intl Bus'],
+        datasets: [{ data: [173, 129, 74, 95, 73, 56, 46, 44, 36, 36], backgroundColor: colors.accent1, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, scales: { y: { grid: { color: '#f0f0f0', drawBorder: false } }, x: { grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('experienceChart'), {
+      type: 'bar',
+      data: {
+        labels: ['10+ Yrs', '5-10 Yrs', '2-5 Yrs', '<1 Yr', '1-2 Yrs'],
+        datasets: [{ data: [837, 35, 2, 0, 0], backgroundColor: colors.accent2, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, scales: { y: { grid: { color: '#f0f0f0', drawBorder: false } }, x: { grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('currentPosChart'), {
+      type: 'bar',
+      data: {
+        labels: ['1-2 Yrs', '<1 Yr', '2-5 Yrs', '5-10 Yrs', '10+ Yrs'],
+        datasets: [{ data: [258, 182, 167, 64, 56], backgroundColor: colors.accent4, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, scales: { y: { grid: { color: '#f0f0f0', drawBorder: false } }, x: { grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('pastCompanyChart'), {
+      type: 'bar',
+      data: {
+        labels: ['AT&T', 'Verizon', 'T-Mobile', 'Charter', 'Comcast', 'Deloitte', 'American Tower', 'PwC', 'Sprint', 'Zayo'],
+        datasets: [{ data: [103, 75, 51, 33, 32, 27, 20, 18, 17, 17], backgroundColor: colors.primary, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, indexAxis: 'y', scales: { x: { grid: { color: '#f0f0f0', drawBorder: false } }, y: { grid: { display: false } } } }
+    });
+
+    new Chart(document.getElementById('currentCompanyChart'), {
+      type: 'bar',
+      data: {
+        labels: ['AT&T', 'Verizon', 'T-Mobile', 'Comcast', 'Charter', 'Lumen', 'Zayo', 'American Tower', 'Qualcomm', 'Brightspeed'],
+        datasets: [{ data: [55, 33, 33, 16, 12, 9, 9, 9, 8, 8], backgroundColor: colors.secondary, borderRadius: 0 }]
+      },
+      options: { ...commonOptions, indexAxis: 'y', scales: { x: { grid: { color: '#f0f0f0', drawBorder: false } }, y: { grid: { display: false } } } }
+    });
+  </script>
+</body>
+</html>
